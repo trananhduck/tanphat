@@ -1,0 +1,204 @@
+:root {
+  --primary: #2563eb;
+  --sidebar-bg: #1e293b;
+  --text-dark: #1f2937;
+  --bg-light: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  height: 100vh;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+}
+
+/* Thanh điều hướng bên trái (Desktop) */
+.sidebar {
+  width: 280px;
+  background-color: var(--sidebar-bg);
+  color: white;
+  padding: 20px 0;
+  overflow-y: auto;
+  position: fixed;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 0 20px 20px 20px;
+  border-bottom: 1px solid #334155;
+  margin-bottom: 20px;
+}
+
+.sidebar nav a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.sidebar nav a:hover {
+  background-color: #334155;
+  color: white;
+  border-left-color: var(--primary);
+}
+
+/* Đánh dấu menu của buổi học đang được chọn */
+.sidebar nav a.active {
+  background-color: #334155;
+  color: white;
+  border-left-color: var(--primary);
+  font-weight: bold;
+}
+
+/* Nút mở menu trên điện thoại */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Vùng nội dung chính */
+.main-content {
+  margin-left: 280px;
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.section-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* --- GIAO DIỆN TỪNG BÀI HỌC DẠNG TAB --- */
+.lesson-section {
+  display: none; /* Ẩn tất cả các bài học mặc định */
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.4s ease; /* Hiệu ứng hiện ra mượt mà */
+}
+
+/* Chỉ hiển thị bài học có class "active" */
+.lesson-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* -------------------------------------- */
+
+.lesson-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.lesson-date {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lesson-title {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-top: 5px;
+}
+
+.lesson-body {
+  line-height: 1.7;
+}
+
+.lesson-body ul {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.lesson-body li {
+  margin-bottom: 10px;
+}
+
+.homework-box {
+  background-color: #eff6ff;
+  border-left: 4px solid var(--primary);
+  padding: 15px 20px;
+  margin-top: 25px;
+  border-radius: 0 8px 8px 0;
+}
+
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  padding-bottom: 5px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Giao diện trên điện thoại */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  .sidebar-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  #menu {
+    display: none;
+    background-color: var(--sidebar-bg);
+    padding-bottom: 15px;
+    border-top: 1px solid #334155;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  #menu.active {
+    display: block;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+    margin-top: 70px;
+  }
+}

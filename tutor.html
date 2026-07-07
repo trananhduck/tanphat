@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tổng hợp nội dung học tập</title>
 
+    <link rel="stylesheet" href="style.css" />
+
     <script>
       window.MathJax = {
         tex: {
@@ -21,163 +23,31 @@
       async
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
     ></script>
-    <style>
-      :root {
-        --primary: #2563eb;
-        --sidebar-bg: #1e293b;
-        --text-dark: #1f2937;
-        --bg-light: #f8fafc;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
-        display: flex;
-        height: 100vh;
-        color: var(--text-dark);
-        background-color: var(--bg-light);
-        scroll-behavior: smooth;
-      }
-
-      /* Thanh điều hướng bên trái */
-      .sidebar {
-        width: 280px;
-        background-color: var(--sidebar-bg);
-        color: white;
-        padding: 20px 0;
-        overflow-y: auto;
-        position: fixed;
-        height: 100%;
-      }
-
-      .sidebar-header {
-        padding: 0 20px 20px 20px;
-        border-bottom: 1px solid #334155;
-        margin-bottom: 20px;
-      }
-
-      .sidebar nav a {
-        display: block;
-        color: #cbd5e1;
-        text-decoration: none;
-        padding: 12px 20px;
-        transition: all 0.2s;
-        border-left: 4px solid transparent;
-      }
-
-      .sidebar nav a:hover {
-        background-color: #334155;
-        color: white;
-        border-left-color: var(--primary);
-      }
-
-      /* Vùng nội dung chính */
-      .main-content {
-        margin-left: 280px;
-        flex: 1;
-        padding: 40px;
-        overflow-y: auto;
-        height: 100%;
-      }
-
-      .section-container {
-        max-width: 800px;
-        margin: 0 auto;
-      }
-
-      /* Giao diện từng Section buổi học */
-      .lesson-section {
-        background: white;
-        border-radius: 12px;
-        padding: 30px;
-        margin-bottom: 40px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        scroll-margin-top: 40px; /* Căn lề khi cuộn tới */
-      }
-
-      .lesson-header {
-        border-bottom: 2px solid #e2e8f0;
-        padding-bottom: 15px;
-        margin-bottom: 20px;
-      }
-
-      .lesson-date {
-        color: #64748b;
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-
-      .lesson-title {
-        font-size: 1.8rem;
-        color: var(--primary);
-        margin-top: 5px;
-      }
-
-      .lesson-body {
-        line-height: 1.7;
-      }
-      .lesson-body ul {
-        padding-left: 20px;
-        margin: 15px 0;
-      }
-      .lesson-body li {
-        margin-bottom: 10px;
-      }
-
-      .homework-box {
-        background-color: #eff6ff;
-        border-left: 4px solid var(--primary);
-        padding: 15px 20px;
-        margin-top: 25px;
-        border-radius: 0 8px 8px 0;
-      }
-      mjx-container[display="true"] {
-        max-width: 100%;
-        overflow-x: auto !important;
-        overflow-y: hidden;
-        padding-bottom: 5px;
-        -webkit-overflow-scrolling: touch;
-      }
-      /* Responsive cho điện thoại */
-      @media (max-width: 768px) {
-        body {
-          flex-direction: column;
-        }
-        .sidebar {
-          width: 100%;
-          height: auto;
-          position: relative;
-        }
-        .main-content {
-          margin-left: 0;
-          padding: 20px;
-        }
-      }
-    </style>
   </head>
   <body>
     <aside class="sidebar">
       <div class="sidebar-header">
-        <h2>📚 TÓM TẮT CÁC BUỔI HỌC</h2>
+        <h2>📚 TÓM TẮT</h2>
+        <button class="menu-toggle" id="menu-toggle">☰</button>
       </div>
       <nav id="menu">
-        <a href="#buoi-1">Buổi 1: Đơn thức, Đa thức và Cộng trừ 2 đa thức</a>
         <a href="#buoi-2">Buổi 2: Nhân đơn thức với đa thức</a>
+        <a href="#buoi-1">Buổi 1: Đơn thức, Đa thức và Cộng trừ 2 đa thức</a>
       </nav>
     </aside>
 
     <main class="main-content">
       <div class="section-container" id="content-sections">
+        <section id="buoi-2" class="lesson-section">
+          <div class="lesson-header">
+            <span class="lesson-date">14/07/2026</span>
+            <h2 class="lesson-title">Buổi 2: Nhân đơn thức với đa thức</h2>
+          </div>
+          <div class="lesson-body">
+            <p>Nội dung tóm tắt buổi 2 sẽ được cập nhật tại đây...</p>
+          </div>
+        </section>
+
         <section id="buoi-1" class="lesson-section">
           <div class="lesson-header">
             <span class="lesson-date">07/07/2026</span>
@@ -262,9 +132,82 @@
                 5)$$ $$A - B = 3x^2 - 6xy + 7$$
               </li>
             </ul>
+
+            <div class="homework-box">
+              <p><strong>📝 Bài tập về nhà:</strong></p>
+              <ul>
+                <li>
+                  Xem lại các ví dụ đã sửa trên lớp để nắm chắc quy tắc đổi dấu
+                  khi gặp dấu trừ trước ngoặc.
+                </li>
+                <li>Hoàn thành các bài tập từ 1.19-1.22 sgk trang 18</li>
+              </ul>
+            </div>
           </div>
         </section>
       </div>
     </main>
+
+    <script>
+      const toggleBtn = document.getElementById("menu-toggle");
+      const menu = document.getElementById("menu");
+      const menuLinks = document.querySelectorAll("#menu a");
+      const sections = document.querySelectorAll(".lesson-section");
+
+      // Bật/tắt menu trên mobile
+      toggleBtn.addEventListener("click", () => {
+        menu.classList.toggle("active");
+      });
+
+      // Hàm xử lý chuyển đổi Tab
+      function switchTab(targetId) {
+        // 1. Ẩn tất cả nội dung bài học
+        sections.forEach((sec) => sec.classList.remove("active"));
+        // 2. Xóa trạng thái active của tất cả menu
+        menuLinks.forEach((link) => link.classList.remove("active"));
+
+        // 3. Hiển thị bài học được chọn
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        // 4. Đổi màu đánh dấu cho menu được chọn
+        const targetLink = document.querySelector(
+          `#menu a[href="${targetId}"]`,
+        );
+        if (targetLink) {
+          targetLink.classList.add("active");
+        }
+      }
+
+      // Xử lý khi người dùng bấm vào các menu buổi học
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const targetId = link.getAttribute("href");
+          switchTab(targetId);
+
+          // Nếu đang xem trên mobile, tự động đóng thanh menu sau khi chọn bài
+          if (window.innerWidth <= 768) {
+            menu.classList.remove("active");
+          }
+        });
+      });
+
+      // KIỂM TRA KHI TRANG VỪA LOAD LÊN
+      window.addEventListener("DOMContentLoaded", () => {
+        const currentHash = window.location.hash;
+
+        if (currentHash && document.querySelector(currentHash)) {
+          // Nếu URL có chứa tên buổi học (VD: index.html#buoi-1) -> Mở tab đó
+          switchTab(currentHash);
+        } else {
+          // Nếu mới vào web bình thường -> Mặc định mở luôn tab đầu tiên trong danh sách menu
+          if (menuLinks.length > 0) {
+            switchTab(menuLinks[0].getAttribute("href"));
+          }
+        }
+      });
+    </script>
   </body>
 </html>
